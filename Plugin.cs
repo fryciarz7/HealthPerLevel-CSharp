@@ -21,14 +21,14 @@ public record ModMetadata : IModMetadata
     public string Name { get; init; } = "Health Per Level";
     public string Author { get; init; } = "fryciarz7";
     public List<string>? Contributors { get; init; }
-    public SemanticVersioning.Version Version { get; init; } = new("2.2.0");
-    public SemanticVersioning.Range SptVersion { get; init; } = new("~4.1.0");
+    public SemanticVersioning.Version Version { get; init; } = new("3.0.0");
+    public SemanticVersioning.Range SptVersion { get; init; } = new("~5.0.0");
 
     public List<string>? Incompatibilities { get; init; }
     public Dictionary<string, SemanticVersioning.Range>? ModDependencies { get; init; }
     public string? Url { get; init; }
     public bool? IsBundleMod { get; init; }
-    public string? License { get; init; } = "Creative Commons BY-NC-SA 3.0";
+    public string License { get; init; } = "Creative Commons BY-NC-SA 3.0";
     public bool HasPrepatcher { get; init; }
 }
 
@@ -86,13 +86,13 @@ public class HealthChangesCallbacks(ISptLogger<HealthChangesCallbacks> logger, M
     public ValueTask<string> HandleProfileSelectRoute(string url, EmptyRequestData info, MongoId sessionId, string? output, CancellationToken cancellationToken)
     {
         hpl.DoStuff(false);
-        return ValueTask.FromResult(output);
+        return ValueTask.FromResult(output ?? "");
     }
 
     internal ValueTask<string> HandleGameStartRoute(string url, EmptyRequestData info, MongoId sessionId, string? output, CancellationToken cancellationToken)
     {
         hpl.DoStuff(true);
         logger.Info("[HealthPerLevel] Game started, health adjusted.");
-        return ValueTask.FromResult(output);
+        return ValueTask.FromResult(output ?? "");
     }
 }
